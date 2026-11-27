@@ -169,7 +169,7 @@ let auth_jwt jwk identity data =
           Log.info (fun f -> f "Bearer token format unsupported.")
           >|= fun () -> Unauthenticated)
    | _ ->
-      Log.info (fun f -> f "Authorization header is no a bearer token.")
+      Log.info (fun f -> f "Authorization header is not a bearer token.")
       >|= fun () -> Unauthenticated)
 
 let denote_authentication_method ~request_info =
